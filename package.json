@@ -1,0 +1,75 @@
+{
+  "name": "molecule-workbench",
+  "version": "2.0.0",
+  "productName": "Molecule Workbench",
+  "description": "A local workspace for comparing molecular structures and measuring generated models.",
+  "main": "dist-electron/main.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "author": "Molecule Workbench",
+  "scripts": {
+    "start": "npm run build && electron .",
+    "typecheck": "tsc --noEmit -p frontend/tsconfig.json && tsc --noEmit -p desktop/tsconfig.json",
+    "build": "tsc -p desktop/tsconfig.json && vite build --config frontend/vite.config.ts",
+    "test:frontend": "vitest run --config frontend/vitest.config.ts",
+    "test:desktop": "tsc -p desktop/tsconfig.json && node --test desktop/tests/*.test.cjs",
+    "test:python": "python -B -X utf8 -m pytest tests -q -p no:cacheprovider",
+    "test": "npm run typecheck && npm run test:frontend && npm run test:desktop && npm run test:python",
+    "freeze": "powershell -NoProfile -File scripts/build-sidecar.ps1",
+    "pack": "npm run build && electron-builder --win dir --x64",
+    "smoke": "node scripts/smoke.cjs"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "lucide-react": "1.28.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.0",
+    "@types/node": "26.1.2",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@vitejs/plugin-react": "6.0.5",
+    "electron": "43.2.0",
+    "electron-builder": "26.15.3",
+    "jsdom": "30.0.1",
+    "typescript": "7.0.2",
+    "vite": "8.2.0",
+    "vitest": "4.1.10"
+  },
+  "build": {
+    "appId": "com.moleculeworkbench.workspace",
+    "productName": "Molecule Workbench",
+    "directories": {
+      "output": "release",
+      "buildResources": "resources"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "resources/icon.ico",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "build/chemistry-sidecar",
+        "to": "chemistry-sidecar"
+      },
+      {
+        "from": "THIRD-PARTY-NOTICES.txt",
+        "to": "THIRD-PARTY-NOTICES.txt"
+      }
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "npmRebuild": false,
+    "win": {
+      "icon": "resources/icon.ico",
+      "target": "dir",
+      "signExecutable": false
+    }
+  }
+}

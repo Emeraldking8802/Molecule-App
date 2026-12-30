@@ -1,0 +1,4 @@
+# Reference environment uses CPython 3.11 x64
+rdkit==2026.3.4
+numpy==2.3.1
+Pillow==11.3.0

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-electron/
+build/
+release/
+checks-*/
+*.log
+__pycache__/
+.pytest_cache/
+*.pyc
+.coverage
+.venv/
+.env
+Thumbs.db
+.DS_Store
